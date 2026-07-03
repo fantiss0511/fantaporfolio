@@ -1,3 +1,9 @@
+const express = require("express");
+const app = express();
+const PORT = process.env.PORT || 3000;
+
+app.get("/", (req, res) => {
+  res.send(` 
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -9,7 +15,7 @@
 <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght=500;700;800&family=Inter:wght=400;500;600&family=IBM+Plex+Mono:wght=400;500;600&display=swap" rel="stylesheet">
 
 <style>
   :root{
@@ -69,10 +75,10 @@
   .stat-num{font-family:'Plus Jakarta Sans',sans-serif; font-size:1.85rem; font-weight:800;}
   .stat-label{font-size:.78rem; color:var(--ink-dim); font-family:'IBM Plex Mono',monospace;}
 
-  /* ---- CODE EDITOR (signature) ---- */
+  /* ---- CODE EDITOR ---- */
   .editor-wrap{display:flex; justify-content:center;}
   .editor{
-    width:100%; max-width:480px; ; border-radius:18px; overflow:hidden;
+    width:100%; max-width:480px; border-radius:18px; overflow:hidden;
     box-shadow:0 40px 80px -20px rgba(23,27,46,.35), 0 0 0 1px rgba(23,27,46,.06);
   }
   .editor-topbar{display:flex; align-items:center; gap:.4rem; padding:.8rem 1rem; background:#20253D; border-bottom:1px solid rgba(255,255,255,.06);}
@@ -82,13 +88,13 @@
     font-family:'IBM Plex Mono',monospace; font-size:.72rem; color:#8890B0;
     padding:.6rem .9rem; border-right:1px solid rgba(255,255,255,.05); cursor:default;
   }
-  .editor-tab.active{color:#F5F6FA;  border-top:2px solid var(--coral);}
+  .editor-tab.active{color:#F5F6FA; border-top:2px solid var(--coral);}
   .editor-body{padding:1.2rem 1.3rem 1.5rem; font-family:'IBM Plex Mono',monospace; font-size:.78rem; line-height:1.9; min-height:280px;}
   .ln{color:#4B5170; display:inline-block; width:22px; user-select:none;}
   .code-line{white-space:pre;}
   .c-key{color:#FF7A85;} .c-str{color:#7CE7CD;} .c-fn{color:#8FB3FF;} .c-com{color:#5B617F;} .c-var{color:#F5F6FA;} .c-num{color:#F0C674;}
   .cursor-blink{display:inline-block; width:7px; height:16px; background:var(--coral); vertical-align:middle; animation:blink 1s step-end infinite;}
-  @keyframes blink{50%{opacity:0;}}
+  @keyframes blink{50%{opacity:0;} }
 
   .float-chip{
     position:absolute; background:var(--surface); border:1px solid var(--line); border-radius:12px;
@@ -114,7 +120,7 @@
   .bento.big .lvl{color:#B9BDD6;}
   .bento.big i{color:var(--coral);}
 
-  /* ---- projects (commit style) ---- */
+  /* ---- projects ---- */
   .filter-btn{background:transparent; border:1px solid var(--line); color:var(--ink-dim); border-radius:100px; padding:.5rem 1.1rem; font-size:.85rem; margin:.2rem; transition:.2s ease;}
   .filter-btn.active,.filter-btn:hover{background:var(--ink); color:#fff; border-color:var(--ink);}
 
@@ -127,7 +133,7 @@
   .commit-desc{color:var(--ink-dim); font-size:.87rem; margin-bottom:1rem;}
   .stack-pill{display:inline-block; font-family:'IBM Plex Mono',monospace; font-size:.65rem; border:1px solid var(--line); border-radius:100px; padding:.2rem .6rem; margin:.15rem .2rem 0 0; color:var(--ink-dim);}
 
-  /* ---- experience: git log style ---- */
+  /* ---- experience ---- */
   .gitlog{background:var(--ink); border-radius:20px; padding:2.2rem; color:#fff;}
   .gitlog-item{display:flex; gap:1rem; padding:1.1rem 0; border-bottom:1px solid rgba(255,255,255,.08);}
   .gitlog-item:last-child{border-bottom:none;}
@@ -162,12 +168,10 @@
 </head>
 <body>
 
-<!-- ================= NAVBAR ================= -->
 <nav class="navbar navbar-expand-lg navbar-custom fixed-top">
   <div class="container">
     <a class="navbar-brand d-flex align-items-center gap-2" href="#accueil">
       <span class="brand-mark">FD</span>
-      <span class="d-none d-sm-inline mono" style="font-size:.85rem;color:var(--ink-dim);"></span>
     </a>
     <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
       <i class="fa-solid fa-bars"></i>
@@ -185,7 +189,6 @@
   </div>
 </nav>
 
-<!-- ================= HERO ================= -->
 <header class="hero" id="accueil">
   <div class="blob blob-1"></div>
   <div class="blob blob-2"></div>
@@ -193,22 +196,22 @@
     <div class="row align-items-center gy-5">
       <div class="col-lg-6">
         <div class="hero-kicker">// Bamako, Mali </div>
-        <h1>Fanta DIOP<br><span class="hero-role"> Developpeuse Web et Mobile Backend JUNIOR</span></h1>
-        <p class="lead-text">J'écris du code mobile propre et maintenable — des applications Android, iOS et cross-platform pensées pour tenir la charge en production, pas seulement pour la démo.</p>
+        <h1>Fanta DIOP<br><span class="hero-role"> Développeuse Web et Mobile Backend JUNIOR</span></h1>
+        <p class="lead-text">J'écris du code propre et maintenable — des architectures API robustes pensées pour tenir la charge en production.</p>
         <div class="d-flex flex-wrap gap-3">
           <a href="#projets" class="btn btn-coral">Voir mes projets</a>
           <a href="#contact" class="btn btn-ghost">Discutons d'un projet</a>
         </div>
         <div class="stat-row">
-          <div><div class="stat-num" data-count="3">3</div><div class="stat-label">ANS D'EXPÉRIENCE</div></div>
-          <div><div class="stat-num" data-count="0">0</div><div class="stat-label">APPS LIVRÉES</div></div>
-          <div><div class="stat-num" data-count="0">0</div><div class="stat-label">CLIENTS ACCOMPAGNÉS</div></div>
+          <div><div class="stat-num" data-count="3">3</div><div class="stat-label">ANS D'ÉTUDES / EXP.</div></div>
+          <div><div class="stat-num" data-count="5">5</div><div class="stat-label">PROJETS REPOS</div></div>
+          <div><div class="stat-num" data-count="2">2</div><div class="stat-label">STAGES ACCOMPLIS</div></div>
         </div>
       </div>
 
       <div class="col-lg-6">
         <div class="editor-wrap position-relative">
-          <div class="float-chip chip-1"><i class="fa-brands fa-swift" style="color:var(--coral)"></i> Swift · Kotlin</div>
+          <div class="float-chip chip-1"><i class="fa-brands fa-laravel" style="color:var(--coral)"></i> PHP · Laravel</div>
           <div class="float-chip chip-2"><i class="fa-solid fa-code-branch" style="color:var(--teal)"></i> Git Flow</div>
 
           <div class="editor">
@@ -216,24 +219,23 @@
               <span class="editor-dot" style="background:#FF5F57;"></span>
               <span class="editor-dot" style="background:#FEBC2E;"></span>
               <span class="editor-dot" style="background:#28C840;"></span>
-              <span class="mono ms-2" style="font-size:.7rem;color:#8890B0;">fanta-diop — profile.dart</span>
+              <span class="mono ms-2" style="font-size:.7rem;color:#8890B0;">fanta-diop — profile.js</span>
             </div>
             <div class="editor-tabs">
-              <div class="editor-tab active">profile.dart</div>
+              <div class="editor-tab active">profile.js</div>
               <div class="editor-tab d-none d-sm-block">skills.json</div>
-              <div class="editor-tab d-none d-md-block">contact.ts</div>
             </div>
             <div class="editor-body">
-              <div class="code-line"><span class="ln">1</span><span class="c-key">class</span> <span class="c-fn">Engineer</span> {</div>
-              <div class="code-line"><span class="ln">2</span>&nbsp;&nbsp;<span class="c-var">name</span> = <span class="c-str">'Fanta Diop'</span>;</div>
-              <div class="code-line"><span class="ln">3</span>&nbsp;&nbsp;<span class="c-var">role</span> = <span class="c-str">''</span>;</div>
-              <div class="code-line"><span class="ln">4</span>&nbsp;&nbsp;<span class="c-var">based</span> = <span class="c-str">'Bamako, Mali'</span>;</div>
-              <div class="code-line"><span class="ln">5</span>&nbsp;&nbsp;<span class="c-var">stack</span> = [<span class="c-str">'laravel'</span>, <span class="c-str">'node.js'</span>,</div>
-              <div class="code-line"><span class="ln">6</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="c-str">'Flutter'</span>];</div>
-              <div class="code-line"><span class="ln">7</span></div>
-              <div class="code-line"><span class="ln">8</span>&nbsp;&nbsp;<span class="c-com">// toujours partante pour un nouveau défi</span></div>
-              <div class="code-line"><span class="ln">9</span>&nbsp;&nbsp;<span class="c-fn">available</span>() => <span class="c-key">true</span>;<span class="cursor-blink"></span></div>
-              <div class="code-line"><span class="ln">10</span>}</div>
+              <div class="code-line"><span class="ln">1</span><span class="c-key">const</span> <span class="c-fn">engineer</span> = {</div>
+              <div class="code-line"><span class="ln">2</span>&nbsp;&nbsp;<span class="c-var">name</span>: <span class="c-str">'Fanta Diop'</span>,</div>
+              <div class="code-line"><span class="ln">3</span>&nbsp;&nbsp;<span class="c-var">role</span>: <span class="c-str">'Backend Developer'</span>,</div>
+              <div class="code-line"><span class="ln">4</span>&nbsp;&nbsp;<span class="c-var">based</span>: <span class="c-str">'Bamako, Mali'</span>,</div>
+              <div class="code-line"><span class="ln">5</span>&nbsp;&nbsp;<span class="c-var">stack</span>: [<span class="c-str">'Laravel'</span>, <span class="c-str">'Node.js'</span>,</div>
+              <div class="code-line"><span class="ln">6</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="c-str">'Express'</span>, <span class="c-str">'Docker'</span>],</div>
+              <div class="code-line"><span class="ln">7</span>};</div>
+              <div class="code-line"><span class="ln">8</span><span class="c-com">// Prête pour de nouveaux défis</span></div>
+              <div class="code-line"><span class="ln">9</span><span class="c-fn">available</span>: () => <span class="c-key">true</span>;<span class="cursor-blink"></span></div>
+              <div class="code-line"><span class="ln">10</span>};</div>
             </div>
           </div>
         </div>
@@ -242,15 +244,14 @@
   </div>
 </header>
 
-<!-- ================= A PROPOS ================= -->
 <section class="section" id="apropos">
   <div class="container">
     <div class="row">
       <div class="col-lg-5">
         <div class="eyebrow">à propos</div>
         <h2 class="section-title">Du code qui tient debout une fois en production.</h2>
-        <p class="lead-dim">Ingénieure en développement backend, j’interviens sur la conception de l’architecture serveur, le développement d’API, la gestion des bases de données, ainsi que la mise en place et le déploiement des services web pour les applications web et mobiles.</p>
-        <p class="lead-dim">Ce qui m'intéresse le plus : transformer un cahier des charges flou en une application stable, testée, et agréable à faire évoluer par la suite.</p>
+        <p class="lead-dim">Ingénieure en développement backend, j’interviens sur la conception de l’architecture serveur, le développement d’API, la gestion des bases de données, ainsi que la mise en place et le déploiement des services web pour les applications modernes.</p>
+        <p class="lead-dim">Ce qui m'intéresse le plus : transformer un cahier des charges en une application stable, testée, et agréable à faire évoluer par la suite.</p>
       </div>
       <div class="col-lg-7">
         <div class="row g-3 mt-4 mt-lg-0">
@@ -288,23 +289,22 @@
   </div>
 </section>
 
-<!-- ================= COMPETENCES (bento) ================= -->
 <section class="section" id="competences" style="background:#EFF1F8;">
   <div class="container">
     <div class="eyebrow">compétences</div>
     <h2 class="section-title">Stack technique</h2>
     <div class="row g-3">
       <div class="col-6 col-md-3">
-        <div class="bento big"><i class="fa-brands fa-swift"></i><div class="name">Node.js</div><div class="lvl">Intermédiaire</div></div>
+        <div class="bento big"><i class="fa-brands fa-node-js"></i><div class="name">Node.js / Express</div><div class="lvl">Intermédiaire</div></div>
       </div>
       <div class="col-6 col-md-3">
-        <div class="bento"><i class="fa-brands fa-android"></i><div class="name">Laravel</div><div class="lvl">Avancé</div></div>
+        <div class="bento"><i class="fa-brands fa-laravel"></i><div class="name">Laravel</div><div class="lvl">Avancé</div></div>
       </div>
       <div class="col-6 col-md-3">
-        <div class="bento"><i class="fa-solid fa-mobile-screen"></i><div class="name">Django</div><div class="lvl">Intermédiaire</div></div>
+        <div class="bento"><i class="fa-brands fa-python"></i><div class="name">Django</div><div class="lvl">Intermédiaire</div></div>
       </div>
       <div class="col-6 col-md-3">
-        <div class="bento"><i class="fa-brands fa-react"></i><div class="name">Java</div><div class="lvl">Intermédiaire</div></div>
+        <div class="bento"><i class="fa-brands fa-java"></i><div class="name">Java</div><div class="lvl">Intermédiaire</div></div>
       </div>
       <div class="col-6 col-md-3">
         <div class="bento"><i class="fa-solid fa-plug"></i><div class="name">API REST / GraphQL</div><div class="lvl">Avancé</div></div>
@@ -316,16 +316,251 @@
         <div class="bento"><i class="fa-solid fa-database"></i><div class="name">SQL / NoSQL</div><div class="lvl">Avancé</div></div>
       </div>
       <div class="col-6 col-md-3">
-        <div class="bento big"><i class="fa-brands fa-git-alt"></i><div class="name">Git & CI/CD</div><div class="lvl">Avancé</div></div>
+        <div class="bento big"><i class="fa-brands fa-git-alt"></i><div class="name">Git & Git Flow</div><div class="lvl">Avancé</div></div>
       </div>
        <div class="col-6 col-md-3">
-        <div class="bento big"> <i class="fa-brands fa-cloud"></i><div class="name">Cloud Computing</div><div class="lvl">Débutant</div></div>
+        <div class="bento big"> <i class="fa-solid fa-cloud"></i><div class="name">Cloud Computing</div><div class="lvl">Débutant</div></div>
       </div>
       <div class="col-6 col-md-3">
         <div class="bento big"> <i class="fa-brands fa-docker"></i><div class="name">Docker</div><div class="lvl">Débutant</div></div>
     </div>
-    <div class="col-6 col-md-3">
-        <div class="bento big"> <i class="fa-brands fa-github"></i><div class="name">Render</div><div class="lvl">Débutant</div></div>
+  </div>
+</section>
+
+<section class="section" id="projets">
+  <div class="container">
+    <div class="eyebrow">projets</div>
+    <h2 class="section-title">Derniers commits</h2>
+    <div class="mb-4">
+      <button class="filter-btn active" data-filter="all">Tous</button>
+      <button class="filter-btn" data-filter="web">Web Backend</button>
+      <button class="filter-btn" data-filter="mobile">Mobile / Cross-platform</button>
+    </div>
+    <div class="row g-3">
+      <div class="col-md-6 project-item" data-cat="web">
+        <div class="commit-card">
+          <div class="commit-head">
+            <span class="commit-hash">feat/api</span>
+            <span class="commit-branch">main</span>
+          </div>
+          <div class="commit-title">Gestion Pénitentiaire API</div>
+          <div class="commit-desc">Système complet de gestion et de suivi construit avec Laravel et une base de données optimisée.</div>
+          <div class="stack-pill">Laravel</div><div class="stack-pill">MySQL</div><div class="stack-pill">Git</div>
+        </div>
+      </div>
+      <div class="col-md-6 project-item" data-cat="mobile">
+        <div class="commit-card">
+          <div class="commit-head">
+            <span class="commit-hash">origin/v1</span>
+            <span class="commit-branch">develop</span>
+          </div>
+          <div class="commit-title">MaliDiscover Service</div>
+          <div class="commit-desc">API d'exploration et backend d'intégration pour une application de découverte touristique.</div>
+          <div class="stack-pill">Node.js</div><div class="stack-pill">Firebase</div><div class="stack-pill">Firestore</div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
+
+<section class="section" id="experience" style="background:#EFF1F8;">
+  <div class="container">
+    <div class="eyebrow">parcours</div>
+    <h2 class="section-title">Historique</h2>
+
+    <div class="gitlog mt-4">
+      <div class="gitlog-item">
+        <span class="gitlog-hash">#2026</span>
+        <div>
+          <div class="gitlog-role">Master 1 MIAGE</div>
+          <div class="gitlog-org">Institut Supérieur des Techniques Économiques et Commerciales (Intec-Sup)</div>
+          <div class="gitlog-desc">Méthodes Informatiques Appliquées à la Gestion des Entreprises.</div>
+        </div>
+        <span class="gitlog-date">2026</span>
+      </div>
+
+      <div class="gitlog-item">
+        <span class="gitlog-hash">#2025</span>
+        <div>
+          <div class="gitlog-role">Licence en Programmation et Développement Informatique</div>
+          <div class="gitlog-org">Intec-Sup</div>
+          <div class="gitlog-desc">Spécialisation en développement logiciel, architectures web et mobiles.</div>
+        </div>
+        <span class="gitlog-date">2025</span>
+      </div>
+      <div class="gitlog-item">
+        <span class="gitlog-hash">#2025</span>
+        <div>
+          <div class="gitlog-role">Stage en développement informatique</div>
+          <div class="gitlog-org">AGETIC</div>
+          <div class="gitlog-desc">Participation au développement et à la maintenance de services numériques.</div>
+        </div>
+        <span class="gitlog-date">2025</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="contact">
+  <div class="container">
+    <div class="eyebrow">contact</div>
+    <h2 class="section-title">Un projet en tête ?</h2>
+
+    <div class="row g-4 mt-3">
+      <div class="col-lg-5">
+        <div class="contact-info-item">
+          <i class="fa-solid fa-envelope"></i>
+          <div><div class="mono" style="font-size:.72rem;color:var(--ink-dim);">EMAIL</div><div>fantissdiop11@gmail.com</div></div>
+        </div>
+        <div class="contact-info-item">
+          <i class="fa-solid fa-phone"></i>
+          <div><div class="mono" style="font-size:.72rem;color:var(--ink-dim);">TÉLÉPHONE</div><div>+223 79 49 18 87</div></div>
+        </div>
+        <div class="contact-info-item">
+          <i class="fa-solid fa-location-dot"></i>
+          <div><div class="mono" style="font-size:.72rem;color:var(--ink-dim);">LOCALISATION</div><div>Bamako, Mali</div></div>
+        </div>
+      </div>
+
+      <div class="col-lg-7">
+        <div class="contact-card">
+          <form id="contactForm" novalidate>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label-custom">NOM COMPLET</label>
+                <input type="text" class="form-control form-control-custom" name="name" required placeholder="Votre nom">
+                <div class="invalid-feedback" style="color:#D9364A;">Merci d'indiquer votre nom.</div>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label-custom">EMAIL</label>
+                <input type="email" class="form-control form-control-custom" name="email" required placeholder="vous@exemple.com">
+                <div class="invalid-feedback" style="color:#D9364A;">Merci d'indiquer un email valide.</div>
+              </div>
+              <div class="col-12">
+                <label class="form-label-custom">SUJET</label>
+                <input type="text" class="form-control form-control-custom" name="subject" required placeholder="Sujet de votre message">
+                <div class="invalid-feedback" style="color:#D9364A;">Merci d'indiquer un sujet.</div>
+              </div>
+              <div class="col-12">
+                <label class="form-label-custom">MESSAGE</label>
+                <textarea class="form-control form-control-custom" name="message" rows="4" required placeholder="Parlez-moi de votre projet..."></textarea>
+                <div class="invalid-feedback" style="color:#D9364A;">Merci d'écrire un message.</div>
+              </div>
+              <div class="col-12">
+                <button type="submit" class="btn btn-coral w-100">Envoyer le message <i class="fa-solid fa-arrow-right ms-1"></i></button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
+    <div>© <span id="year"></span> Fanta DIOP — Tous droits réservés.</div>
+    <div class="mono" style="font-size:.75rem;">construit à Bamako</div>
+  </div>
+</footer>
+
+<div class="toast-custom" id="successToast">
+  <i class="fa-solid fa-circle-check" style="color:var(--teal);"></i>
+  <span>Message envoyé ! Je vous réponds rapidement.</span>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  const tabs = document.querySelectorAll('.editor-tab');
+  tabs.forEach(t => t.addEventListener('click', () => {
+    tabs.forEach(x => x.classList.remove('active'));
+    t.classList.add('active');
+  }));
+
+  const sections = document.querySelectorAll('section[id], header[id]');
+  const navLinks = document.querySelectorAll('.nav-link-custom');
+  
+  const spyObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        navLinks.forEach(l => l.classList.remove('active'));
+        const active = document.querySelector(\`.nav-link-custom[href="#\${entry.target.id}"]\`);
+        if(active) active.classList.add('active');
+      }
+    });
+  }, {rootMargin:'-45% 0px -50% 0px'});
+  sections.forEach(s => spyObserver.observe(s));
+
+  document.querySelectorAll('#navMenu .nav-link').forEach(link => {
+    link.addEventListener('click', () => {
+      const menu = document.getElementById('navMenu');
+      if(menu.classList.contains('show')){
+        bootstrap.Collapse.getOrCreateInstance(menu).hide();
+      }
+    });
+  });
+
+  const counters = document.querySelectorAll('.stat-num');
+  const countObserver = new IntersectionObserver((entries, obs) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        const el = entry.target;
+        const target = parseInt(el.dataset.count, 10);
+        let cur = 0;
+        const step = Math.max(1, Math.round(target/40));
+        const timer = setInterval(() => {
+          cur += step;
+          if(cur >= target){cur = target; clearInterval(timer);}
+          el.textContent = cur;
+        }, 30);
+        obs.unobserve(el);
+      }
+    });
+  }, {threshold:0.6});
+  counters.forEach(c => countObserver.observe(c));
+
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const projectItems = document.querySelectorAll('.project-item');
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const filter = btn.dataset.filter;
+      projectItems.forEach(item => {
+        const show = filter === 'all' || item.dataset.cat === filter;
+        item.style.display = show ? '' : 'none';
+      });
+    });
+  });
+
+  const form = document.getElementById('contactForm');
+  const toast = document.getElementById('successToast');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if(!form.checkValidity()){
+      form.classList.add('was-validated');
+      return;
+    }
+    form.classList.add('was-validated');
+    toast.classList.add('show');
+    form.reset();
+    form.classList.remove('was-validated');
+    setTimeout(() => toast.classList.remove('show'), 3800);
+  });
+});
+</script>
+</body>
+</html>
+  `);
+});
+
+app.get("/health", (req, res) => {
+  res.json({ status: "OK", uptime: process.uptime() });
+});
+
+app.listen(PORT, () => {
+  console.log(`Serveur démarré sur le port ${PORT}`);
+});
