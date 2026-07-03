@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fanta DIOP — Ingénieure Programmation & Développement Mobile</title>
+<meta name="description" content="Portfolio de Fanta DIOP, ingénieure en programmation et développement mobile.">
+
+<link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg:#F5F6FA;
+    --surface:#FFFFFF;
+    --ink:#171B2E;
+    --ink-dim:#5B5F76;
+    --coral:#FF5A5F;
+    --teal:#0EA5A5;
+    --lavender:#6C63FF;
+    --line:#E4E5EE;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--bg); color:var(--ink); font-family:'Inter',sans-serif; overflow-x:hidden;}
+  ::selection{background:var(--coral); color:#fff;}
+  a{text-decoration:none; color:inherit;}
+  h1,h2,h3,h4,.display-font{font-family:'Plus Jakarta Sans',sans-serif;}
+  .mono{font-family:'IBM Plex Mono',monospace;}
+
+  .section{padding:6.5rem 0;}
+  @media(max-width:768px){.section{padding:4rem 0;}}
+
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace; font-size:.76rem; letter-spacing:.12em;
+    text-transform:uppercase; color:var(--coral); display:flex; align-items:center; gap:.6rem; margin-bottom:1rem;
+  }
+  .eyebrow::before{content:"";width:24px;height:2px;background:var(--coral);}
+  .section-title{font-size:clamp(1.8rem,3.2vw,2.6rem); font-weight:800; margin-bottom:1.1rem;}
+  .lead-dim{color:var(--ink-dim);}
+
+  .btn-coral{background:var(--ink); color:#fff; font-weight:600; border:none; padding:.8rem 1.7rem; border-radius:12px; transition:.25s ease;}
+  .btn-coral:hover{background:var(--coral); color:#fff; transform:translateY(-2px);}
+  .btn-ghost{border:1.5px solid var(--ink); color:var(--ink); padding:.75rem 1.6rem; border-radius:12px; transition:.25s ease;}
+  .btn-ghost:hover{background:var(--ink); color:#fff;}
+
+  /* ---- navbar ---- */
+  .navbar-custom{background:rgba(245,246,250,.85); backdrop-filter:blur(12px); border-bottom:1px solid var(--line); padding:.9rem 0; z-index:1000;}
+  .brand-mark{width:38px;height:38px;border-radius:10px; background:var(--ink); color:var(--coral); display:flex;align-items:center;justify-content:center; font-family:'Plus Jakarta Sans',sans-serif; font-weight:800; font-size:.95rem;}
+  .nav-link-custom{font-size:.9rem; color:var(--ink-dim)!important; margin:0 .6rem; position:relative;}
+  .nav-link-custom.active,.nav-link-custom:hover{color:var(--ink)!important;}
+  .nav-link-custom.active::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;background:var(--coral);}
+
+  /* ---- hero ---- */
+  .hero{min-height:100vh; display:flex; align-items:center; padding-top:6rem; position:relative;}
+  .blob{position:absolute; border-radius:50%; filter:blur(60px); opacity:.35; z-index:0;}
+  .blob-1{width:420px;height:420px; background:var(--teal); top:-80px; right:-120px;}
+  .blob-2{width:320px;height:320px; background:var(--lavender); bottom:-60px; left:-100px;}
+  .hero .container{position:relative; z-index:1;}
+
+  .hero-kicker{font-family:'IBM Plex Mono',monospace; color:var(--teal); font-size:.85rem;}
+  .hero h1{font-size:clamp(2.3rem,5vw,3.9rem); font-weight:800; line-height:1.07; margin:.6rem 0 1.2rem;}
+  .hero-role{color:var(--coral);}
+  .hero p.lead-text{color:var(--ink-dim); font-size:1.1rem; max-width:520px; margin-bottom:2rem;}
+
+  .stat-row{display:flex; gap:2.2rem; margin-top:2.8rem; flex-wrap:wrap;}
+  .stat-num{font-family:'Plus Jakarta Sans',sans-serif; font-size:1.85rem; font-weight:800;}
+  .stat-label{font-size:.78rem; color:var(--ink-dim); font-family:'IBM Plex Mono',monospace;}
+
+  /* ---- CODE EDITOR (signature) ---- */
+  .editor-wrap{display:flex; justify-content:center;}
+  .editor{
+    width:100%; max-width:480px; ; border-radius:18px; overflow:hidden;
+    box-shadow:0 40px 80px -20px rgba(23,27,46,.35), 0 0 0 1px rgba(23,27,46,.06);
+  }
+  .editor-topbar{display:flex; align-items:center; gap:.4rem; padding:.8rem 1rem; background:#20253D; border-bottom:1px solid rgba(255,255,255,.06);}
+  .editor-dot{width:11px;height:11px;border-radius:50%;}
+  .editor-tabs{display:flex; gap:.3rem; padding:0 .5rem; background:#1B2038;}
+  .editor-tab{
+    font-family:'IBM Plex Mono',monospace; font-size:.72rem; color:#8890B0;
+    padding:.6rem .9rem; border-right:1px solid rgba(255,255,255,.05); cursor:default;
+  }
+  .editor-tab.active{color:#F5F6FA;  border-top:2px solid var(--coral);}
+  .editor-body{padding:1.2rem 1.3rem 1.5rem; font-family:'IBM Plex Mono',monospace; font-size:.78rem; line-height:1.9; min-height:280px;}
+  .ln{color:#4B5170; display:inline-block; width:22px; user-select:none;}
+  .code-line{white-space:pre;}
+  .c-key{color:#FF7A85;} .c-str{color:#7CE7CD;} .c-fn{color:#8FB3FF;} .c-com{color:#5B617F;} .c-var{color:#F5F6FA;} .c-num{color:#F0C674;}
+  .cursor-blink{display:inline-block; width:7px; height:16px; background:var(--coral); vertical-align:middle; animation:blink 1s step-end infinite;}
+  @keyframes blink{50%{opacity:0;}}
+
+  .float-chip{
+    position:absolute; background:var(--surface); border:1px solid var(--line); border-radius:12px;
+    padding:.5rem .8rem; font-family:'IBM Plex Mono',monospace; font-size:.7rem;
+    box-shadow:0 12px 30px rgba(23,27,46,.1); display:flex; align-items:center; gap:.5rem;
+    animation:floaty 5s ease-in-out infinite; z-index:2;
+  }
+  .chip-1{top:4%; right:-4%;} .chip-2{bottom:8%; left:-6%; animation-delay:1.3s;}
+  @keyframes floaty{0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}
+  @media(max-width:991px){.float-chip{display:none;}}
+
+  /* ---- about ---- */
+  .about-card{background:var(--surface); border:1px solid var(--line); border-radius:18px; padding:1.8rem; height:100%;}
+  .about-card i{color:var(--coral); font-size:1.25rem; margin-bottom:.8rem;}
+
+  /* ---- skills bento ---- */
+  .bento{background:var(--surface); border:1px solid var(--line); border-radius:18px; padding:1.3rem; height:100%; transition:.25s ease;}
+  .bento:hover{border-color:var(--teal); transform:translateY(-4px);}
+  .bento i{font-size:1.5rem; color:var(--teal); margin-bottom:.6rem;}
+  .bento .name{font-family:'Plus Jakarta Sans',sans-serif; font-weight:700; font-size:.9rem;}
+  .bento .lvl{font-family:'IBM Plex Mono',monospace; font-size:.65rem; color:var(--ink-dim); margin-top:.15rem;}
+  .bento.big{background:var(--ink); color:#fff;}
+  .bento.big .lvl{color:#B9BDD6;}
+  .bento.big i{color:var(--coral);}
+
+  /* ---- projects (commit style) ---- */
+  .filter-btn{background:transparent; border:1px solid var(--line); color:var(--ink-dim); border-radius:100px; padding:.5rem 1.1rem; font-size:.85rem; margin:.2rem; transition:.2s ease;}
+  .filter-btn.active,.filter-btn:hover{background:var(--ink); color:#fff; border-color:var(--ink);}
+
+  .commit-card{background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:1.5rem; height:100%; transition:.25s ease;}
+  .commit-card:hover{border-color:var(--coral); transform:translateY(-4px);}
+  .commit-head{display:flex; align-items:center; gap:.6rem; margin-bottom:.9rem;}
+  .commit-hash{font-family:'IBM Plex Mono',monospace; font-size:.72rem; color:var(--teal); background:rgba(14,165,165,.08); padding:.2rem .5rem; border-radius:6px;}
+  .commit-branch{font-family:'IBM Plex Mono',monospace; font-size:.7rem; color:var(--ink-dim);}
+  .commit-title{font-weight:700; font-size:1.02rem; margin-bottom:.5rem;}
+  .commit-desc{color:var(--ink-dim); font-size:.87rem; margin-bottom:1rem;}
+  .stack-pill{display:inline-block; font-family:'IBM Plex Mono',monospace; font-size:.65rem; border:1px solid var(--line); border-radius:100px; padding:.2rem .6rem; margin:.15rem .2rem 0 0; color:var(--ink-dim);}
+
+  /* ---- experience: git log style ---- */
+  .gitlog{background:var(--ink); border-radius:20px; padding:2.2rem; color:#fff;}
+  .gitlog-item{display:flex; gap:1rem; padding:1.1rem 0; border-bottom:1px solid rgba(255,255,255,.08);}
+  .gitlog-item:last-child{border-bottom:none;}
+  .gitlog-hash{font-family:'IBM Plex Mono',monospace; color:var(--coral); font-size:.8rem; flex-shrink:0; width:78px;}
+  .gitlog-role{font-family:'Plus Jakarta Sans',sans-serif; font-weight:700; font-size:.98rem;}
+  .gitlog-org{color:#9AA0C0; font-size:.82rem; margin-bottom:.3rem;}
+  .gitlog-desc{color:#C6C9DE; font-size:.86rem;}
+  .gitlog-date{font-family:'IBM Plex Mono',monospace; color:#7C81A0; font-size:.72rem; margin-left:auto; white-space:nowrap; padding-left:1rem;}
+
+  /* ---- contact ---- */
+  .contact-card{background:var(--surface); border:1px solid var(--line); border-radius:22px; padding:2.4rem;}
+  .form-control-custom{background:#F7F8FC!important; border:1px solid var(--line)!important; color:var(--ink)!important; border-radius:10px!important; padding:.8rem 1rem!important;}
+  .form-control-custom:focus{border-color:var(--coral)!important; box-shadow:0 0 0 3px rgba(255,90,95,.13)!important;}
+  .form-label-custom{font-size:.78rem; color:var(--ink-dim); font-family:'IBM Plex Mono',monospace; margin-bottom:.4rem;}
+  .contact-info-item{display:flex; gap:1rem; align-items:flex-start; margin-bottom:1.5rem;}
+  .contact-info-item i{width:42px;height:42px;border-radius:11px; background:var(--surface); border:1px solid var(--line); display:flex;align-items:center;justify-content:center; color:var(--coral); flex-shrink:0;}
+  .social-dot{width:44px;height:44px;border-radius:50%; border:1px solid var(--line); display:flex;align-items:center;justify-content:center; transition:.2s ease;}
+  .social-dot:hover{border-color:var(--coral); color:var(--coral); transform:translateY(-3px);}
+
+  footer{border-top:1px solid var(--line); padding:2rem 0; color:var(--ink-dim); font-size:.85rem;}
+
+  @media (prefers-reduced-motion: reduce){*{animation:none!important; transition:none!important;}}
+  a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible{outline:2px solid var(--coral); outline-offset:2px;}
+
+  .toast-custom{
+    position:fixed; bottom:24px; right:24px; z-index:2000; background:var(--ink); color:#fff;
+    padding:1rem 1.3rem; border-radius:14px; display:flex; gap:.7rem; align-items:center;
+    transform:translateY(140%); transition:transform .4s ease; font-size:.9rem;
+  }
+  .toast-custom.show{transform:translateY(0);}
+</style>
+</head>
+<body>
+
+<!-- ================= NAVBAR ================= -->
+<nav class="navbar navbar-expand-lg navbar-custom fixed-top">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center gap-2" href="#accueil">
+      <span class="brand-mark">FD</span>
+      <span class="d-none d-sm-inline mono" style="font-size:.85rem;color:var(--ink-dim);"></span>
+    </a>
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navMenu">
+      <ul class="navbar-nav align-items-lg-center">
+        <li class="nav-item"><a class="nav-link nav-link-custom" href="#accueil">Accueil</a></li>
+        <li class="nav-item"><a class="nav-link nav-link-custom" href="#apropos">À propos</a></li>
+        <li class="nav-item"><a class="nav-link nav-link-custom" href="#competences">Compétences</a></li>
+        <li class="nav-item"><a class="nav-link nav-link-custom" href="#projets">Projets</a></li>
+        <li class="nav-item"><a class="nav-link nav-link-custom" href="#experience">Parcours</a></li>
+        <li class="nav-item ms-lg-2"><a href="#contact" class="btn btn-coral btn-sm">Me contacter</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- ================= HERO ================= -->
+<header class="hero" id="accueil">
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="container">
+    <div class="row align-items-center gy-5">
+      <div class="col-lg-6">
+        <div class="hero-kicker">// Bamako, Mali </div>
+        <h1>Fanta DIOP<br><span class="hero-role"> Developpeuse Web et Mobile Backend JUNIOR</span></h1>
+        <p class="lead-text">J'écris du code mobile propre et maintenable — des applications Android, iOS et cross-platform pensées pour tenir la charge en production, pas seulement pour la démo.</p>
+        <div class="d-flex flex-wrap gap-3">
+          <a href="#projets" class="btn btn-coral">Voir mes projets</a>
+          <a href="#contact" class="btn btn-ghost">Discutons d'un projet</a>
+        </div>
+        <div class="stat-row">
+          <div><div class="stat-num" data-count="3">3</div><div class="stat-label">ANS D'EXPÉRIENCE</div></div>
+          <div><div class="stat-num" data-count="0">0</div><div class="stat-label">APPS LIVRÉES</div></div>
+          <div><div class="stat-num" data-count="0">0</div><div class="stat-label">CLIENTS ACCOMPAGNÉS</div></div>
+        </div>
+      </div>
+
+      <div class="col-lg-6">
+        <div class="editor-wrap position-relative">
+          <div class="float-chip chip-1"><i class="fa-brands fa-swift" style="color:var(--coral)"></i> Swift · Kotlin</div>
+          <div class="float-chip chip-2"><i class="fa-solid fa-code-branch" style="color:var(--teal)"></i> Git Flow</div>
+
+          <div class="editor">
+            <div class="editor-topbar">
+              <span class="editor-dot" style="background:#FF5F57;"></span>
+              <span class="editor-dot" style="background:#FEBC2E;"></span>
+              <span class="editor-dot" style="background:#28C840;"></span>
+              <span class="mono ms-2" style="font-size:.7rem;color:#8890B0;">fanta-diop — profile.dart</span>
+            </div>
+            <div class="editor-tabs">
+              <div class="editor-tab active">profile.dart</div>
+              <div class="editor-tab d-none d-sm-block">skills.json</div>
+              <div class="editor-tab d-none d-md-block">contact.ts</div>
+            </div>
+            <div class="editor-body">
+              <div class="code-line"><span class="ln">1</span><span class="c-key">class</span> <span class="c-fn">Engineer</span> {</div>
+              <div class="code-line"><span class="ln">2</span>&nbsp;&nbsp;<span class="c-var">name</span> = <span class="c-str">'Fanta Diop'</span>;</div>
+              <div class="code-line"><span class="ln">3</span>&nbsp;&nbsp;<span class="c-var">role</span> = <span class="c-str">''</span>;</div>
+              <div class="code-line"><span class="ln">4</span>&nbsp;&nbsp;<span class="c-var">based</span> = <span class="c-str">'Bamako, Mali'</span>;</div>
+              <div class="code-line"><span class="ln">5</span>&nbsp;&nbsp;<span class="c-var">stack</span> = [<span class="c-str">'laravel'</span>, <span class="c-str">'node.js'</span>,</div>
+              <div class="code-line"><span class="ln">6</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="c-str">'Flutter'</span>];</div>
+              <div class="code-line"><span class="ln">7</span></div>
+              <div class="code-line"><span class="ln">8</span>&nbsp;&nbsp;<span class="c-com">// toujours partante pour un nouveau défi</span></div>
+              <div class="code-line"><span class="ln">9</span>&nbsp;&nbsp;<span class="c-fn">available</span>() => <span class="c-key">true</span>;<span class="cursor-blink"></span></div>
+              <div class="code-line"><span class="ln">10</span>}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ================= A PROPOS ================= -->
+<section class="section" id="apropos">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-5">
+        <div class="eyebrow">à propos</div>
+        <h2 class="section-title">Du code qui tient debout une fois en production.</h2>
+        <p class="lead-dim">Ingénieure en développement backend, j’interviens sur la conception de l’architecture serveur, le développement d’API, la gestion des bases de données, ainsi que la mise en place et le déploiement des services web pour les applications web et mobiles.</p>
+        <p class="lead-dim">Ce qui m'intéresse le plus : transformer un cahier des charges flou en une application stable, testée, et agréable à faire évoluer par la suite.</p>
+      </div>
+      <div class="col-lg-7">
+        <div class="row g-3 mt-4 mt-lg-0">
+          <div class="col-sm-6">
+            <div class="about-card">
+              <i class="fa-solid fa-diagram-project"></i>
+              <h4 class="h6 mb-2">Architecture backend propre</h4>
+              <p class="small mb-0 lead-dim">Code structuré, scalable et maintenable, basé sur des bonnes pratiques et des design patterns.</p>
+            </div>
+          </div>
+          <div class="col-sm-6">
+            <div class="about-card">
+              <i class="fa-solid fa-mobile-screen-button"></i>
+              <h4 class="h6 mb-2">API & Services</h4>
+              <p class="small mb-0 lead-dim">Conception et développement d’API REST/GraphQL robustes et sécurisées.</p>
+            </div>
+          </div>
+          <div class="col-sm-6">
+            <div class="about-card">
+              <i class="fa-solid fa-vial"></i>
+              <h4 class="h6 mb-2">Bases de données</h4>
+              <p class="small mb-0 lead-dim">Modélisation, optimisation et gestion efficace des bases de données SQL et NoSQL.</p>
+            </div>
+          </div>
+          <div class="col-sm-6">
+            <div class="about-card">
+              <i class="fa-solid fa-people-group"></i>
+              <h4 class="h6 mb-2">Sécurité & collaboration</h4>
+              <p class="small mb-0 lead-dim">Authentification, autorisation, sécurisation des endpoints et travail en équipe avec une communication claire.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= COMPETENCES (bento) ================= -->
+<section class="section" id="competences" style="background:#EFF1F8;">
+  <div class="container">
+    <div class="eyebrow">compétences</div>
+    <h2 class="section-title">Stack technique</h2>
+    <div class="row g-3">
+      <div class="col-6 col-md-3">
+        <div class="bento big"><i class="fa-brands fa-swift"></i><div class="name">Node.js</div><div class="lvl">Intermédiaire</div></div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="bento"><i class="fa-brands fa-android"></i><div class="name">Laravel</div><div class="lvl">Avancé</div></div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="bento"><i class="fa-solid fa-mobile-screen"></i><div class="name">Django</div><div class="lvl">Intermédiaire</div></div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="bento"><i class="fa-brands fa-react"></i><div class="name">Java</div><div class="lvl">Intermédiaire</div></div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="bento"><i class="fa-solid fa-plug"></i><div class="name">API REST / GraphQL</div><div class="lvl">Avancé</div></div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="bento"><i class="fa-solid fa-fire"></i><div class="name">Firebase</div><div class="lvl">Intermédiaire</div></div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="bento"><i class="fa-solid fa-database"></i><div class="name">SQL / NoSQL</div><div class="lvl">Avancé</div></div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="bento big"><i class="fa-brands fa-git-alt"></i><div class="name">Git & CI/CD</div><div class="lvl">Avancé</div></div>
+      </div>
+       <div class="col-6 col-md-3">
+        <div class="bento big"> <i class="fa-brands fa-cloud"></i><div class="name">Cloud Computing</div><div class="lvl">Débutant</div></div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="bento big"> <i class="fa-brands fa-docker"></i><div class="name">Docker</div><div class="lvl">Débutant</div></div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="bento big"> <i class="fa-brands fa-github"></i><div class="name">Render</div><div class="lvl">Débutant</div></div>
+    </div>
+  </div>
+</section>
