@@ -204,8 +204,8 @@ app.get("/", (req, res) => {
         </div>
         <div class="stat-row">
           <div><div class="stat-num" data-count="3">3</div><div class="stat-label">ANS D'ÉTUDES / EXP.</div></div>
-          <div><div class="stat-num" data-count="5">5</div><div class="stat-label">PROJETS REPOS</div></div>
-          <div><div class="stat-num" data-count="2">2</div><div class="stat-label">STAGES ACCOMPLIS</div></div>
+          <div><div class="stat-num" data-count="5">0</div><div class="stat-label">PROJETS REPOS</div></div>
+          <div><div class="stat-num" data-count="2">0</div><div class="stat-label">STAGES ACCOMPLIS</div></div>
         </div>
       </div>
 
@@ -557,10 +557,7 @@ document.addEventListener('DOMContentLoaded', () => {
   `);
 });
 
-app.get("/health", (req, res) => {
-  res.json({ status: "OK", uptime: process.uptime() });
-});
 
 app.listen(PORT, () => {
   console.log(`Serveur démarré sur le port ${PORT}`);
-});
+})
